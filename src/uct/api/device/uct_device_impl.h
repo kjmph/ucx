@@ -30,8 +30,10 @@
 #define UCT_RC_MLX5_GDA_SUPPORTED 0
 #endif
 
-#if __has_include(<uct/ib/mlx5/gdaki/d2p.cuh>) && \
-    __has_include(<infiniband/mlx5dv.h>)
+#if (defined(HAVE_GDA) || \
+    (!defined(HAVE_CONFIG_H) && \
+     __has_include(<uct/ib/mlx5/gdaki/d2p.cuh>) && \
+     __has_include(<infiniband/mlx5dv.h>)))
 #include <uct/ib/mlx5/gdaki/d2p.cuh>
 #define UCT_D2P_SUPPORTED 1
 #else
